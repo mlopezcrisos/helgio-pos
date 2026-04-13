@@ -136,7 +136,7 @@ function App() {
 
   const actualizarResumen = async () => {
     try {
-      const resp = await fetch('https://helgio-api.onrender.com/api/productos');
+      const resp = await fetch('https://helgio-api.onrender.com/api/resumen');
       if (resp.ok) {
         const data = await resp.json();
         setResumenDia(data);
