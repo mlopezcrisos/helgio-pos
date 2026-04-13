@@ -99,7 +99,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('http://localhost:5000/api/ventas', {
+      const response = await fetch('https://helgio-api.onrender.com/api/ventas', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -136,7 +136,7 @@ function App() {
 
   const actualizarResumen = async () => {
     try {
-      const resp = await fetch('http://localhost:5000/api/resumen');
+      const resp = await fetch('https://helgio-api.onrender.com/api/productos');
       if (resp.ok) {
         const data = await resp.json();
         setResumenDia(data);
@@ -450,7 +450,7 @@ function App() {
                 <button
                   onClick={async () => {
                     try {
-                      await fetch('http://localhost:5000/api/productos', {
+                      await fetch('https://helgio-api.onrender.com/api/productos', {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ precios: prices })
