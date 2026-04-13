@@ -17,7 +17,7 @@ function App() {
 
   const obtenerPrecios = async () => {
     try {
-      const response = await fetch('https://helgio-api.onrender.com');
+      const response = await fetch('https://helgio-api.onrender.com/api/productos');
       const data = await response.json();
       setDbProducts(data);
       const nuevosPrecios = {};

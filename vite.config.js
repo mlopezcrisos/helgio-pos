@@ -10,6 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      useCredentials: true,
       manifest: {
         name: 'Punto de Venta - Distribuidora HelGio',
         short_name: 'HelGio POS',
