@@ -22,7 +22,8 @@ function App() {
       setDbProducts(data);
       const nuevosPrecios = {};
       data.forEach(p => {
-        nuevosPrecios[p.codigo] = parseFloat(p.precio_kg);
+        const clave = p.codigo || (p.nombre.toLowerCase().includes('huevo') ? 'huevoBlanco' : 'azucarEstandar');
+        nuevosPrecios[clave] = parseFloat(p.precio_kg);
       });
       setPrices(nuevosPrecios);
       console.log("Precios frescos de la BD:", data);
@@ -59,7 +60,10 @@ function App() {
       return;
     }
 
-    const dbProd = dbProducts.find(p => p.codigo === priceId);
+    const dbProd = dbProducts.find(p =>
+      (p.codigo && p.codigo.toLowerCase() === priceId.toLowerCase()) ||
+      (p.nombre && p.nombre.toLowerCase().includes(productName.toLowerCase().split(' ')[0]))
+    );
     if (!dbProd) {
       alert("Buscando el producto en la BD...");
       return;
