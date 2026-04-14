@@ -247,7 +247,7 @@ function App() {
                 <h4 className="text-3xl xl:text-4xl font-black text-slate-800 z-10 break-words leading-tight">Huevo Blanco</h4>
                 <div className="z-10 mt-6 bg-white/80 backdrop-blur rounded-xl p-4 w-full flex flex-col">
                   <span className="block text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Precio x Kg</span>
-                  <span className="text-4xl font-extrabold text-orange-600">${prices.huevoBlanco.toFixed(2)}</span>
+                  <span className="text-4xl font-extrabold text-orange-600">${(prices.huevoBlanco || 0).toFixed(2)}</span>
                   <div className="mt-4 flex justify-center w-full">
                     <img src="/white_egg_icon.png" alt="Huevo Blanco" className="h-24 mix-blend-multiply object-contain drop-shadow-md" />
                   </div>
@@ -263,7 +263,7 @@ function App() {
                 <h4 className="text-3xl xl:text-4xl font-black text-slate-800 z-10 break-words leading-tight">Azúcar Estándar</h4>
                 <div className="z-10 mt-6 bg-white/80 backdrop-blur rounded-xl p-4 w-full flex flex-col">
                   <span className="block text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Precio x Kg</span>
-                  <span className="text-4xl font-extrabold text-amber-600">${prices.azucarEstandar.toFixed(2)}</span>
+                  <span className="text-4xl font-extrabold text-amber-600">${(prices.azucarEstandar || 0).toFixed(2)}</span>
                   <div className="mt-4 flex justify-center w-full">
                     <img src="/sugar_bag.jpg" alt="Azúcar Estándar" className="h-24 mix-blend-multiply object-contain drop-shadow-md" />
                   </div>
